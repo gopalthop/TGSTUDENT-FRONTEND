@@ -1,0 +1,90 @@
+/* ================= AUTH FORM (LOGIN / REGISTER) ================= */
+
+.authContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.authCard {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+}
+
+/* ================= TITLE ================= */
+
+.authCard h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* ================= INPUT ================= */
+
+.authCard input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 15px;
+
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.1);
+
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.authCard input:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 2px rgba(108,99,255,0.2);
+}
+
+/* ================= BUTTON ================= */
+
+.authCard button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* ================= ERROR / SUCCESS ================= */
+
+.authError {
+  color: #ef4444;
+  font-size: 14px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.authSuccess {
+  color: #22c55e;
+  font-size: 14px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* ================= LINK TEXT ================= */
+
+.authLink {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.authLink span {
+  color: #6c63ff;
+  cursor: pointer;
+  font-weight: 600;
+}

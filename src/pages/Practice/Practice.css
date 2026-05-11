@@ -1,0 +1,281 @@
+/* ================= GLOBAL & THEME ================= */
+.examPage {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa, #e4ecf7);
+  color: #1e293b;
+  padding: clamp(15px, 3vw, 25px);
+  font-family: 'Poppins', sans-serif;
+  animation: fadeIn 0.4s ease;
+}
+
+/* ================= HEADER ================= */
+.examHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 15px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.timer {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #6c63ff;
+  letter-spacing: 1px;
+}
+
+/* ================= LAYOUT ================= */
+.examBody {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 25px;
+}
+
+/* ================= QUESTION PANEL ================= */
+.questionPanel {
+  padding: clamp(20px, 4vw, 40px);
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+}
+
+.qHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.reviewBadge {
+  background: #f59e0b;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.questionText {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  font-weight: 500;
+  border-left: 4px solid #6c63ff;
+  padding-left: 15px;
+  margin: 20px 0;
+}
+
+
+/* ================= OPTIONS (FIXED) ================= */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Specifically target .option class to avoid generic button styles */
+.options .option {
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.6) !important; /* Force light background */
+  color: #1e293b !important;                      /* Force dark text visibility */
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+  font-weight: 500;
+  transform: none; /* Reset any inherited transforms */
+}
+
+.options .option:hover {
+  background: #ffffff !important;
+  color: #6c63ff !important;
+  transform: translateX(5px);
+  border-color: #6c63ff;
+}
+
+/* Only apply blue when the 'selected' class is explicitly present */
+.options .option.selected {
+  background: linear-gradient(135deg, #6c63ff, #5a52e0) !important;
+  color: white !important;
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+  border-color: transparent;
+}
+
+/* ================= ACTION BUTTONS (FIXED) ================= */
+.actions {
+  margin-top: 35px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Scope button styles to the .actions container only */
+.actions button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  background: white;
+  color: #475569;
+}
+
+/* Specific class for the Save & Next button to avoid using :last-child */
+.actions .nextBtn {
+  background: #6c63ff !important; 
+  color: white !important;
+  margin-left: auto;
+}
+
+.actions .nextBtn:hover {
+  background: #5a52e0 !important;
+}
+
+/* ================= PALETTE CONTAINER ================= */
+.palette {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centers the grid and title */
+}
+
+/* ================= GRID (THE FIX) ================= */
+.grid {
+  display: grid;
+  /* Use a fixed number of columns for mobile (6 is usually perfect) */
+  grid-template-columns: repeat(6, 40px); 
+  gap: 10px;
+  margin: 15px 0;
+  justify-content: center; /* Keeps the grid block centered */
+}
+
+.qbox {
+  width: 40px;      /* Fixed width */
+  height: 40px;     /* Fixed height */
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+  background: #cbd5e1; /* Default background */
+  color: #64748b;
+}
+
+/* ================= RESPONSIVE ADJUSTMENTS ================= */
+@media (max-width: 900px) {
+  .examBody {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .palette {
+    order: -1; /* Keeps palette at top on mobile */
+    padding: 15px;
+    margin-bottom: 10px;
+  }
+
+  .grid {
+    /* Adjust columns based on screen width - 5 to 6 is standard */
+    grid-template-columns: repeat(auto-fit, 42px);
+    max-width: 300px; /* Limits how wide the palette "block" can get */
+    justify-content: center;
+  }
+
+  .qbox {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* ================= SUBMIT BUTTON FIX ================= */
+.submitBtn {
+  width: 100%;
+  max-width: 250px; /* Prevents button from being too wide on mobile */
+  margin-top: 15px;
+  padding: 12px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ================= PALETTE ================= */
+.palette {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  height: fit-content;
+}
+
+
+
+.active { border: 2px solid #6c63ff; transform: scale(1.1); }
+.notVisited { background: #cbd5e1; color: #64748b; }
+.answered { background: #22c55e; color: white; }
+.review { background: #f59e0b; color: white; }
+
+.submitBtn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ================= RESULTS ================= */
+.reviewCard {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  border-left: 6px solid #cbd5e1;
+}
+.reviewCard.correct { border-left-color: #22c55e; }
+.reviewCard.wrong { border-left-color: #ef4444; }
+
+.explanation {
+  margin-top: 10px;
+  padding: 10px;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .examBody { grid-template-columns: 1fr; }
+  .palette { order: -1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

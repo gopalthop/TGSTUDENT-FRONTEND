@@ -1,0 +1,170 @@
+/* ================= CHAT PAGE GLASS THEME ================= */
+
+.chatPage {
+  min-height: 100vh;
+  /* Your preferred light-blue gradient */
+  background: linear-gradient(135deg, #f5f7fa, #e4ecf7);
+  color: #1e293b;
+  padding: clamp(20px, 4vw, 40px) clamp(15px, 3vw, 16px);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ================= CENTER ================= */
+
+.pageCenter {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: clamp(40px, 6vw, 60px);
+  text-align: center;
+}
+
+/* ================= TITLES ================= */
+
+.pageTitle {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #1e293b;
+}
+
+.pageSubtitle {
+  color: #64748b;
+  margin-bottom: clamp(20px, 4vw, 30px);
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+}
+
+/* ================= GLASS CHAT BOX ================= */
+
+.chatBox {
+  min-height: clamp(300px, 50vh, 450px);
+  max-height: 65vh;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  padding: clamp(15px, 3vw, 25px);
+  
+  /* THE GLASS FORMULA */
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+}
+
+/* ================= MESSAGES ================= */
+
+.userMsg,
+.aiMsg {
+  max-width: 80%;
+  padding: 14px 18px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  word-wrap: break-word;
+  transition: transform 0.2s ease;
+}
+
+.userMsg {
+  /* Your brand purple */
+  background: #6c63ff;
+  color: #ffffff;
+  margin-left: auto;
+  border-bottom-right-radius: 4px; /* Stylish speech bubble edge */
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.2);
+}
+
+.aiMsg {
+  /* Light frosted glass for AI */
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(5px);
+  color: #1e293b;
+  margin-right: auto;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-bottom-left-radius: 4px;
+  white-space: pre-wrap;
+}
+
+/* ================= INPUT AREA ================= */
+
+.chatInput {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+  align-items: center;
+}
+
+.chatInput input {
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  color: #1e293b;
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.25s ease;
+}
+
+.chatInput input:focus {
+  background: #ffffff;
+  transform: scale(1.01);
+  box-shadow: 0 0 0 2px #6c63ff;
+}
+
+.primaryBtn {
+  padding: 12px 28px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  background: #6c63ff;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+}
+
+.primaryBtn:hover {
+  transform: translateY(-2px);
+  background: #5a52e6;
+  box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+}
+
+/* ================= TABLES (MARKDOWN) ================= */
+
+.aiMsg table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.aiMsg th,
+.aiMsg td {
+  padding: 10px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.aiMsg th {
+  background: rgba(108, 99, 255, 0.1);
+  color: #6c63ff;
+  font-weight: 700;
+}
+
+/* ================= MOBILE OPTIMIZATION ================= */
+
+@media (max-width: 600px) {
+  .chatInput {
+    flex-direction: column;
+  }
+  .primaryBtn {
+    width: 100%;
+  }
+  .userMsg, .aiMsg {
+    max-width: 95%;
+  }
+}

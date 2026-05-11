@@ -1,0 +1,51 @@
+.syllabusContainer {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.chapterList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.chapterRow {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 20px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.chapterRow:hover:not(.locked) {
+  background: rgba(255, 255, 255, 0.4);
+  transform: translateX(10px); /* Subtle slide effect on hover */
+}
+
+.chapterRow.locked {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.chapterNumber {
+  background: #6c63ff;
+  color: white;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-right: 15px;
+  font-weight: bold;
+}
+
+.chapterInfo { display: flex; align-items: center; }
+.chapterInfo h3 { font-size: 1.1rem; margin: 0; color: #1e293b; }

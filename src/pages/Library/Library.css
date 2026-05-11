@@ -1,0 +1,200 @@
+/* ================= LIBRARY PAGE GLASS THEME ================= */
+
+.libraryPage {
+  min-height: 100vh;
+  padding: clamp(20px, 4vw, 40px) clamp(15px, 3vw, 20px);
+  /* Switched from dark radial to your brand gradient */
+  background: linear-gradient(135deg, #f5f7fa, #e4ecf7);
+  color: #1e293b;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.libraryContainer {
+  width: 100%;
+  max-width: 900px;
+}
+
+/* ================= TITLE ================= */
+
+.title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  margin-bottom: clamp(15px, 2vw, 30px);
+  color: #1e293b;
+}
+
+/* ================= FILTERS (Modernized Selects) ================= */
+
+.filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.filters select {
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  
+  /* THE GLASS FORMULA */
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  
+  color: #475569;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  outline: none;
+  flex: 1;
+  min-width: 160px;
+  
+  /* Custom Arrow */
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236c63ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filters select:focus {
+  background: #ffffff;
+  border-color: #6c63ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.1);
+}
+
+/* ================= NOTE CARD (The Glass Card) ================= */
+
+.noteCard {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+
+  padding: 25px;
+  border-radius: 20px; /* Matching dashboard radius */
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.noteCard:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.4);
+  border-color: #6c63ff;
+}
+
+.noteCard h3 {
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+/* ================= CATEGORY CHIPS ================= */
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.meta span {
+  /* Switched from blue to brand purple tint */
+  background: rgba(108, 99, 255, 0.1);
+  color: #6c63ff;
+  border: 1px solid rgba(108, 99, 255, 0.1);
+  
+  padding: 5px 14px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.preview {
+  color: #64748b;
+  line-height: 1.6;
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.noteCard button {
+  margin-top: 15px;
+  margin-right: 12px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Extract Button - Brand Purple */
+.extractBtn {
+  background: #6c63ff;
+  color: white;
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.2);
+}
+
+.extractBtn:hover:not(:disabled) {
+  background: #5a52e6;
+  transform: translateY(-2px);
+}
+
+/* Practice Button - Modern Green */
+.practiceBtn {
+  background: #22c55e;
+  color: white;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+}
+
+.practiceBtn:hover:not(:disabled) {
+  background: #16a34a;
+  transform: translateY(-2px);
+}
+
+/* Delete Button - Soft Red */
+.deleteBtn {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.1) !important;
+}
+
+.deleteBtn:hover {
+  background: #ef4444;
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ================= EMPTY STATE ================= */
+
+.empty {
+  text-align: center;
+  color: #94a3b8;
+  margin-top: 50px;
+  font-size: 1rem;
+}
+
+/* ================= MOBILE STACK ================= */
+
+@media (max-width: 600px) {
+  .noteCard button {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+}

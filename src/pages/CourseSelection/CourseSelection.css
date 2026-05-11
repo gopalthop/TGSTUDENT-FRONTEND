@@ -1,0 +1,160 @@
+/* ================= COURSE GRID ================= */
+
+.courseSelection {
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.courseGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+/* Base style taken from your .featureCard */
+.courseCard {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  border-radius: 24px; /* Slightly rounder for a friendly UI */
+  padding: 30px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+}
+
+.courseCard:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.4);
+  border-color: #6c63ff;
+}
+
+.courseCard h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #1e293b;
+}
+
+.courseCard p {
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+/* ================= PROGRESS & BADGES ================= */
+
+.courseMeta {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+/* Matching your .techBadge style */
+.levelBadge {
+  font-size: 0.75rem;
+  padding: 6px 14px;
+  border-radius: 50px;
+  background: rgba(108, 99, 255, 0.1);
+  color: #6c63ff;
+  font-weight: 600;
+}
+
+.progressContainer {
+  width: 100%;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #6c63ff, #8b5cf6);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+/* ================= COURSE SELECTION WRAPPER ================= */
+
+.courseSelection {
+  /* Using clamp for responsive padding: min 20px, preferred 5vw, max 80px */
+  padding: clamp(40px, 8vw, 80px) clamp(15px, 3vw, 20px);
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centers the Hero content */
+}
+
+/* ================= THE RESPONSIVE GRID ================= */
+
+.courseGrid {
+  display: grid;
+  /* Lowered min-width to 280px to fit smaller phones comfortably */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  width: 100%;
+  margin-top: 40px;
+  /* CRITICAL: This centers the cards if they don't fill the entire row width */
+  justify-content: center; 
+}
+
+/* ================= THE GLASS CARD ================= */
+
+.courseCard {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px); /* For Safari support */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  border-radius: 24px;
+  padding: 25px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  /* Prevents cards from becoming too stretched on massive monitors */
+  max-width: 450px; 
+  /* Ensures single cards are centered in their grid track */
+  margin: 0 auto; 
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.courseCard:hover {
+  transform: translateY(-8px) scale(1.02);
+  background: rgba(255, 255, 255, 0.35);
+  border-color: #6c63ff;
+}
+
+/* ================= MOBILE OPTIMIZATIONS ================= */
+
+@media (max-width: 600px) {
+  .courseSelection {
+    padding-top: 40px;
+  }
+  
+  .hero h1 {
+    font-size: 1.8rem; /* Smaller titles for mobile */
+  }
+
+  .courseGrid {
+    /* On very small screens, stack them vertically with full width */
+    grid-template-columns: 1fr; 
+    gap: 20px;
+  }
+
+  .courseCard {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .btn {
+    padding: 14px 24px;
+    font-size: 16px;
+  }
+}
